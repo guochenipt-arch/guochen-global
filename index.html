@@ -172,6 +172,52 @@
         details > summary::-webkit-details-marker { display: none; }
         details[open] .faq-chevron { transform: rotate(180deg); }
         .faq-chevron { transition: transform .2s ease; }
+
+        /* === 深藍 Hero 與地球動畫 === */
+        .hero-dark {
+            background:
+                radial-gradient(ellipse 80% 60% at 70% 20%, rgba(59,130,246,.25) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 20% 80%, rgba(30,64,175,.35) 0%, transparent 60%),
+                linear-gradient(160deg, #0F172A 0%, #1E293B 55%, #1E3A8A 130%);
+        }
+        .stars {
+            background-image: radial-gradient(rgba(255,255,255,.25) 1px, transparent 1.5px);
+            background-size: 34px 34px;
+            mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+        }
+        @keyframes arcflow { to { stroke-dashoffset: -220; } }
+        .arc { stroke-dasharray: 8 14; animation: arcflow 6s linear infinite; }
+        .arc.a2 { animation-duration: 8s; } .arc.a3 { animation-duration: 10s; }
+        @keyframes pulse-dot { 0%,100%{ r:4; opacity:1 } 50%{ r:7; opacity:.4 } }
+        .node { animation: pulse-dot 2.4s ease-in-out infinite; }
+        .node.n2{ animation-delay:.6s } .node.n3{ animation-delay:1.2s } .node.n4{ animation-delay:1.8s }
+        @keyframes floaty { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-12px) } }
+        .flag-pill { animation: floaty 5s ease-in-out infinite; backdrop-filter: blur(6px); }
+        .flag-pill.f2{ animation-delay:1.1s; animation-duration:6s }
+        .flag-pill.f3{ animation-delay:2.2s; animation-duration:5.5s }
+        .flag-pill.f4{ animation-delay:.6s; animation-duration:6.5s }
+        .flag-pill.f5{ animation-delay:1.7s; animation-duration:5.2s }
+        /* === 國旗跑馬燈 === */
+        @keyframes marquee { to { transform: translateX(-50%); } }
+        .marquee-track { display:flex; width:max-content; animation: marquee 45s linear infinite; }
+        .marquee:hover .marquee-track { animation-play-state: paused; }
+        /* === 卡片頂部漸層條 === */
+        .card-top { position: relative; overflow: hidden; }
+        .card-top::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:4px;
+            background: linear-gradient(90deg, #1E40AF, #3B82F6, #06C755);
+            transform: scaleX(0); transform-origin: left; transition: transform .35s ease;
+        }
+        .card-top:hover::before { transform: scaleX(1); }
+        .card-top:hover { transform: translateY(-6px); }
+        /* === CTA 光暈 === */
+        .glow-line { box-shadow: 0 0 0 0 rgba(6,199,85,.5); animation: glowpulse 2.5s ease-in-out infinite; }
+        @keyframes glowpulse { 50% { box-shadow: 0 0 30px 4px rgba(6,199,85,.35); } }
+        .eyebrow { letter-spacing:.35em; }
+        @media (prefers-reduced-motion: reduce) {
+            .arc, .node, .flag-pill, .marquee-track, .glow-line { animation: none !important; }
+        }
         @media (prefers-reduced-motion: reduce) {
             [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
         }
@@ -215,83 +261,126 @@
 
     <main>
     <!-- Hero -->
-    <section class="pt-40 pb-20 px-6 relative overflow-hidden">
-        <div class="mesh-bg absolute inset-0" aria-hidden="true"></div>
-        <div class="max-w-5xl mx-auto text-center relative z-10" data-aos="fade-up">
-            <p class="inline-flex items-center gap-2 bg-brand-lightBlue text-brand-blue text-sm font-bold px-4 py-1.5 rounded-full mb-6">
-                <i data-lucide="badge-check" class="w-4 h-4" aria-hidden="true"></i>
-                商標代理人吳承翰親辦・深耕智財逾十年・台南／高雄／台北／台中四所服務
-            </p>
-            <h1 class="text-4xl md:text-6xl font-black tracking-tight mb-8 leading-tight">
-                國際商標註冊，<br/>
-                <span class="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">精算您的全球戰略。</span>
-            </h1>
-            <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-                從歐盟、馬德里體系到東協新興市場，國宸由商標代理人吳承翰帶領專業團隊，
-                結合專屬檢索系統與全球代理人網路，為您規劃最省時、省力、省官費的國際註冊途徑。
-                台灣商標最快 24 小時內取得申請號。
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="https://line.me/ti/p/umTOEprRU2" target="_blank" rel="noopener" class="bg-[#06C755] text-white px-10 py-4 rounded-xl font-bold hover:bg-green-600 shadow-lg hover:shadow-xl transition-all inline-flex items-center justify-center gap-2">
-                    <i data-lucide="message-circle" class="w-5 h-5" aria-hidden="true"></i> 加 LINE 免費諮詢
-                </a>
-                <a href="#compare" class="border-2 border-brand-blue text-brand-blue px-10 py-4 rounded-xl font-bold hover:bg-brand-lightBlue transition-all">
-                    先看四大途徑比較
-                </a>
+    <section class="hero-dark pt-36 pb-28 px-6 relative overflow-hidden text-white">
+        <div class="stars absolute inset-0 opacity-60" aria-hidden="true"></div>
+        <div class="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-up">
+                <p class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-blue-200 text-sm font-bold px-4 py-1.5 rounded-full mb-6">
+                    <i data-lucide="badge-check" class="w-4 h-4 text-[#06C755]" aria-hidden="true"></i>
+                    商標代理人吳承翰親辦・台南／高雄／台北／台中四所服務
+                </p>
+                <h1 class="text-4xl md:text-6xl font-black tracking-tight mb-8 leading-tight">
+                    國際商標註冊，<br/>
+                    <span class="bg-gradient-to-r from-sky-300 via-blue-300 to-emerald-300 bg-clip-text text-transparent">精算您的全球戰略。</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-300 max-w-xl mb-10 leading-relaxed">
+                    從歐盟、馬德里體系到東協新興市場，國宸結合專屬檢索系統與全球代理人網路，
+                    為您規劃最省時、省力、省官費的國際註冊途徑。台灣商標最快 24 小時內取得申請號。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://line.me/ti/p/umTOEprRU2" target="_blank" rel="noopener" class="glow-line bg-[#06C755] text-white px-10 py-4 rounded-xl font-bold hover:bg-green-500 transition-all inline-flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-5 h-5" aria-hidden="true"></i> 加 LINE 免費諮詢
+                    </a>
+                    <a href="#compare" class="border-2 border-white/30 text-white px-10 py-4 rounded-xl font-bold hover:bg-white/10 transition-all text-center">
+                        先看四大途徑比較
+                    </a>
+                </div>
+            </div>
+            <div class="relative hidden lg:block" data-aos="fade-up" data-aos-delay="150" aria-hidden="true">
+                <svg viewBox="0 0 520 520" class="w-full max-w-[520px] mx-auto" role="img" aria-label="全球商標佈局示意圖">
+                    <defs>
+                        <linearGradient id="arcG" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#06C755"/>
+                        </linearGradient>
+                    </defs>
+                    <g stroke="#3B82F6" stroke-opacity=".35" fill="none" stroke-width="1.2">
+                        <circle cx="260" cy="260" r="200"/>
+                        <ellipse cx="260" cy="260" rx="200" ry="80"/>
+                        <ellipse cx="260" cy="260" rx="200" ry="150"/>
+                        <ellipse cx="260" cy="260" rx="80" ry="200"/>
+                        <ellipse cx="260" cy="260" rx="150" ry="200"/>
+                        <line x1="60" y1="260" x2="460" y2="260"/>
+                    </g>
+                    <g stroke="url(#arcG)" fill="none" stroke-width="2.5" stroke-linecap="round">
+                        <path class="arc"    d="M 330 320 Q 420 180 380 120"/>
+                        <path class="arc a2" d="M 330 320 Q 200 120 130 150"/>
+                        <path class="arc a3" d="M 330 320 Q 300 440 150 380"/>
+                    </g>
+                    <g fill="#38BDF8">
+                        <circle class="node"    cx="330" cy="320" r="4" fill="#06C755"/>
+                        <circle class="node n2" cx="380" cy="120" r="4"/>
+                        <circle class="node n3" cx="130" cy="150" r="4"/>
+                        <circle class="node n4" cx="150" cy="380" r="4"/>
+                    </g>
+                </svg>
+                <div class="flag-pill absolute top-[6%] right-[8%] bg-white/10 border border-white/20 rounded-full px-4 py-2 flex items-center gap-2 text-sm font-bold"><img src="https://flagcdn.com/w40/us.png" srcset="https://flagcdn.com/w80/us.png 2x" width="22" height="16" alt="美國國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle"> 美國</div>
+                <div class="flag-pill f2 absolute top-[28%] left-[0%] bg-white/10 border border-white/20 rounded-full px-4 py-2 flex items-center gap-2 text-sm font-bold"><img src="https://flagcdn.com/w40/eu.png" srcset="https://flagcdn.com/w80/eu.png 2x" width="22" height="16" alt="歐盟國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle"> 歐盟</div>
+                <div class="flag-pill f3 absolute bottom-[22%] left-[6%] bg-white/10 border border-white/20 rounded-full px-4 py-2 flex items-center gap-2 text-sm font-bold"><img src="https://flagcdn.com/w40/jp.png" srcset="https://flagcdn.com/w80/jp.png 2x" width="22" height="16" alt="日本國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle"> 日本</div>
+                <div class="flag-pill f4 absolute bottom-[4%] right-[16%] bg-white/10 border border-white/20 rounded-full px-4 py-2 flex items-center gap-2 text-sm font-bold"><img src="https://flagcdn.com/w40/sg.png" srcset="https://flagcdn.com/w80/sg.png 2x" width="22" height="16" alt="新加坡國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle"> 新加坡</div>
+                <div class="flag-pill f5 absolute top-[52%] right-[-2%] bg-white/10 border border-white/20 rounded-full px-4 py-2 flex items-center gap-2 text-sm font-bold"><img src="https://flagcdn.com/w40/cn.png" srcset="https://flagcdn.com/w80/cn.png 2x" width="22" height="16" alt="中國國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle"> 中國</div>
             </div>
         </div>
     </section>
 
 
     <!-- 各國取件時效 -->
-    <section aria-label="各國取得申請號時效" class="py-10 px-6 bg-white border-y border-slate-100">
+    <section aria-label="各國取得申請號時效" class="px-6 relative z-20 -mt-14">
         <div class="max-w-6xl mx-auto">
-            <p class="text-center text-sm font-bold text-slate-400 uppercase tracking-widest mb-6" data-aos="fade-up">國宸遞件效率・最快取得申請號時間</p>
-            <div class="grid grid-cols-3 md:grid-cols-6 divide-x divide-slate-100 text-center" data-aos="fade-up">
-                <div class="flex flex-col items-center gap-2 px-4 py-5">
-                    <img src="https://flagcdn.com/w40/tw.png" srcset="https://flagcdn.com/w80/tw.png 2x" width="30" height="22" alt="台灣國旗" loading="lazy" class="inline-block rounded-sm shadow-sm border border-slate-200 align-middle">
-                    <p class="font-black text-2xl text-brand-dark">24 hr</p>
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-3 md:gap-4" data-aos="fade-up">
+                <div class="bg-white rounded-2xl shadow-xl border border-slate-100 px-4 py-6 flex flex-col items-center gap-2 card-top transition-all duration-300">
+                    <img src="https://flagcdn.com/w40/tw.png" srcset="https://flagcdn.com/w80/tw.png 2x" width="30" height="22" alt="台灣國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">
+                    <p class="font-black text-3xl text-brand-dark"><span class="count" data-target="24">0</span><span class="text-base font-bold text-slate-400 ml-1">hr</span></p>
                     <p class="text-xs text-slate-500 font-bold">台灣</p>
                 </div>
-                <div class="flex flex-col items-center gap-2 px-4 py-5">
-                    <img src="https://flagcdn.com/w40/us.png" srcset="https://flagcdn.com/w80/us.png 2x" width="30" height="22" alt="美國國旗" loading="lazy" class="inline-block rounded-sm shadow-sm border border-slate-200 align-middle">
-                    <p class="font-black text-2xl text-brand-dark">10 天</p>
+                <div class="bg-white rounded-2xl shadow-xl border border-slate-100 px-4 py-6 flex flex-col items-center gap-2 card-top transition-all duration-300">
+                    <img src="https://flagcdn.com/w40/us.png" srcset="https://flagcdn.com/w80/us.png 2x" width="30" height="22" alt="美國國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">
+                    <p class="font-black text-3xl text-brand-dark"><span class="count" data-target="10">0</span><span class="text-base font-bold text-slate-400 ml-1">天</span></p>
                     <p class="text-xs text-slate-500 font-bold">美國</p>
                 </div>
-                <div class="flex flex-col items-center gap-2 px-4 py-5">
-                    <img src="https://flagcdn.com/w40/sg.png" srcset="https://flagcdn.com/w80/sg.png 2x" width="30" height="22" alt="新加坡國旗" loading="lazy" class="inline-block rounded-sm shadow-sm border border-slate-200 align-middle">
-                    <p class="font-black text-2xl text-brand-dark">10 天</p>
+                <div class="bg-white rounded-2xl shadow-xl border border-slate-100 px-4 py-6 flex flex-col items-center gap-2 card-top transition-all duration-300">
+                    <img src="https://flagcdn.com/w40/sg.png" srcset="https://flagcdn.com/w80/sg.png 2x" width="30" height="22" alt="新加坡國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">
+                    <p class="font-black text-3xl text-brand-dark"><span class="count" data-target="10">0</span><span class="text-base font-bold text-slate-400 ml-1">天</span></p>
                     <p class="text-xs text-slate-500 font-bold">新加坡</p>
                 </div>
-                <div class="flex flex-col items-center gap-2 px-4 py-5">
-                    <img src="https://flagcdn.com/w40/cn.png" srcset="https://flagcdn.com/w80/cn.png 2x" width="30" height="22" alt="中國國旗" loading="lazy" class="inline-block rounded-sm shadow-sm border border-slate-200 align-middle">
-                    <p class="font-black text-2xl text-brand-dark">15 天</p>
+                <div class="bg-white rounded-2xl shadow-xl border border-slate-100 px-4 py-6 flex flex-col items-center gap-2 card-top transition-all duration-300">
+                    <img src="https://flagcdn.com/w40/cn.png" srcset="https://flagcdn.com/w80/cn.png 2x" width="30" height="22" alt="中國國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">
+                    <p class="font-black text-3xl text-brand-dark"><span class="count" data-target="15">0</span><span class="text-base font-bold text-slate-400 ml-1">天</span></p>
                     <p class="text-xs text-slate-500 font-bold">中國</p>
                 </div>
-                <div class="flex flex-col items-center gap-2 px-4 py-5">
-                    <img src="https://flagcdn.com/w40/jp.png" srcset="https://flagcdn.com/w80/jp.png 2x" width="30" height="22" alt="日本國旗" loading="lazy" class="inline-block rounded-sm shadow-sm border border-slate-200 align-middle">
-                    <p class="font-black text-2xl text-brand-dark">15 天</p>
+                <div class="bg-white rounded-2xl shadow-xl border border-slate-100 px-4 py-6 flex flex-col items-center gap-2 card-top transition-all duration-300">
+                    <img src="https://flagcdn.com/w40/jp.png" srcset="https://flagcdn.com/w80/jp.png 2x" width="30" height="22" alt="日本國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">
+                    <p class="font-black text-3xl text-brand-dark"><span class="count" data-target="15">0</span><span class="text-base font-bold text-slate-400 ml-1">天</span></p>
                     <p class="text-xs text-slate-500 font-bold">日本</p>
                 </div>
-                <div class="flex flex-col items-center gap-2 px-4 py-5">
-                    <img src="https://flagcdn.com/w40/eu.png" srcset="https://flagcdn.com/w80/eu.png 2x" width="30" height="22" alt="歐盟國旗" loading="lazy" class="inline-block rounded-sm shadow-sm border border-slate-200 align-middle">
-                    <p class="font-black text-2xl text-brand-dark">15 天</p>
+                <div class="bg-white rounded-2xl shadow-xl border border-slate-100 px-4 py-6 flex flex-col items-center gap-2 card-top transition-all duration-300">
+                    <img src="https://flagcdn.com/w40/eu.png" srcset="https://flagcdn.com/w80/eu.png 2x" width="30" height="22" alt="歐盟國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">
+                    <p class="font-black text-3xl text-brand-dark"><span class="count" data-target="15">0</span><span class="text-base font-bold text-slate-400 ml-1">天</span></p>
                     <p class="text-xs text-slate-500 font-bold">歐盟</p>
                 </div>
             </div>
+            <p class="text-center text-xs font-bold text-slate-400 uppercase tracking-widest mt-4 eyebrow">國宸遞件效率・最快取得申請號時間</p>
         </div>
     </section>
+
+    <!-- 服務國家跑馬燈 -->
+    <div class="marquee overflow-hidden py-8 bg-white" aria-label="國宸服務國家一覽">
+        <div class="marquee-track">
+            <div class="flex items-center"><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/tw.png" srcset="https://flagcdn.com/w80/tw.png 2x" width="26" height="20" alt="台灣國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">台灣</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/cn.png" srcset="https://flagcdn.com/w80/cn.png 2x" width="26" height="20" alt="中國國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">中國</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/hk.png" srcset="https://flagcdn.com/w80/hk.png 2x" width="26" height="20" alt="香港國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">香港</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/mo.png" srcset="https://flagcdn.com/w80/mo.png 2x" width="26" height="20" alt="澳門國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">澳門</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/jp.png" srcset="https://flagcdn.com/w80/jp.png 2x" width="26" height="20" alt="日本國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">日本</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/kr.png" srcset="https://flagcdn.com/w80/kr.png 2x" width="26" height="20" alt="韓國國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">韓國</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/sg.png" srcset="https://flagcdn.com/w80/sg.png 2x" width="26" height="20" alt="新加坡國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">新加坡</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/vn.png" srcset="https://flagcdn.com/w80/vn.png 2x" width="26" height="20" alt="越南國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">越南</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/th.png" srcset="https://flagcdn.com/w80/th.png 2x" width="26" height="20" alt="泰國國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">泰國</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/my.png" srcset="https://flagcdn.com/w80/my.png 2x" width="26" height="20" alt="馬來西亞國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">馬來西亞</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/id.png" srcset="https://flagcdn.com/w80/id.png 2x" width="26" height="20" alt="印尼國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">印尼</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/ph.png" srcset="https://flagcdn.com/w80/ph.png 2x" width="26" height="20" alt="菲律賓國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">菲律賓</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/us.png" srcset="https://flagcdn.com/w80/us.png 2x" width="26" height="20" alt="美國國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">美國</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/ca.png" srcset="https://flagcdn.com/w80/ca.png 2x" width="26" height="20" alt="加拿大國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">加拿大</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/eu.png" srcset="https://flagcdn.com/w80/eu.png 2x" width="26" height="20" alt="歐盟國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">歐盟</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/gb.png" srcset="https://flagcdn.com/w80/gb.png 2x" width="26" height="20" alt="英國國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">英國</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/ru.png" srcset="https://flagcdn.com/w80/ru.png 2x" width="26" height="20" alt="俄羅斯國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">俄羅斯</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/au.png" srcset="https://flagcdn.com/w80/au.png 2x" width="26" height="20" alt="澳洲國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">澳洲</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/nz.png" srcset="https://flagcdn.com/w80/nz.png 2x" width="26" height="20" alt="紐西蘭國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">紐西蘭</span></div>
+            <div class="flex items-center" aria-hidden="true"><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/tw.png" srcset="https://flagcdn.com/w80/tw.png 2x" width="26" height="20" alt="台灣國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">台灣</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/cn.png" srcset="https://flagcdn.com/w80/cn.png 2x" width="26" height="20" alt="中國國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">中國</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/hk.png" srcset="https://flagcdn.com/w80/hk.png 2x" width="26" height="20" alt="香港國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">香港</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/mo.png" srcset="https://flagcdn.com/w80/mo.png 2x" width="26" height="20" alt="澳門國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">澳門</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/jp.png" srcset="https://flagcdn.com/w80/jp.png 2x" width="26" height="20" alt="日本國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">日本</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/kr.png" srcset="https://flagcdn.com/w80/kr.png 2x" width="26" height="20" alt="韓國國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">韓國</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/sg.png" srcset="https://flagcdn.com/w80/sg.png 2x" width="26" height="20" alt="新加坡國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">新加坡</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/vn.png" srcset="https://flagcdn.com/w80/vn.png 2x" width="26" height="20" alt="越南國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">越南</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/th.png" srcset="https://flagcdn.com/w80/th.png 2x" width="26" height="20" alt="泰國國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">泰國</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/my.png" srcset="https://flagcdn.com/w80/my.png 2x" width="26" height="20" alt="馬來西亞國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">馬來西亞</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/id.png" srcset="https://flagcdn.com/w80/id.png 2x" width="26" height="20" alt="印尼國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">印尼</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/ph.png" srcset="https://flagcdn.com/w80/ph.png 2x" width="26" height="20" alt="菲律賓國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">菲律賓</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/us.png" srcset="https://flagcdn.com/w80/us.png 2x" width="26" height="20" alt="美國國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">美國</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/ca.png" srcset="https://flagcdn.com/w80/ca.png 2x" width="26" height="20" alt="加拿大國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">加拿大</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/eu.png" srcset="https://flagcdn.com/w80/eu.png 2x" width="26" height="20" alt="歐盟國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">歐盟</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/gb.png" srcset="https://flagcdn.com/w80/gb.png 2x" width="26" height="20" alt="英國國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">英國</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/ru.png" srcset="https://flagcdn.com/w80/ru.png 2x" width="26" height="20" alt="俄羅斯國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">俄羅斯</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/au.png" srcset="https://flagcdn.com/w80/au.png 2x" width="26" height="20" alt="澳洲國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">澳洲</span><span class="inline-flex items-center gap-2 mx-5 text-sm font-bold text-slate-500 whitespace-nowrap"><img src="https://flagcdn.com/w40/nz.png" srcset="https://flagcdn.com/w80/nz.png 2x" width="26" height="20" alt="紐西蘭國旗" loading="lazy" class="inline-block rounded-sm shadow-sm align-middle">紐西蘭</span></div>
+        </div>
+    </div>
 
     <!-- 全球佈局版圖 -->
     <section id="global-regions" class="py-24 bg-slate-50">
         <div class="max-w-7xl mx-auto px-6">
             <div class="mb-16 text-center" data-aos="fade-up">
+                <p class="eyebrow text-xs font-black text-brand-blue uppercase mb-3">GLOBAL COVERAGE</p>
                 <h2 class="text-4xl md:text-5xl font-black mb-4">全球商標註冊版圖</h2>
                 <p class="text-slate-600 text-lg">依照您的目標市場，選擇最有利的註冊架構</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-                <article class="bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-xl transition-all duration-300" data-aos="fade-up">
+                <article class="bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-xl transition-all duration-300 card-top" data-aos="fade-up">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
                             <i data-lucide="globe" class="w-7 h-7 text-brand-blue" aria-hidden="true"></i>
@@ -308,7 +397,7 @@
                     <span class="text-[10px] font-bold uppercase tracking-widest bg-blue-50 text-brand-blue px-3 py-1.5 rounded-full">高性價比首選</span>
                 </article>
 
-                <article class="bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-xl transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                <article class="bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-xl transition-all duration-300 card-top" data-aos="fade-up" data-aos-delay="100">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
                             <i data-lucide="map" class="w-7 h-7 text-purple-600" aria-hidden="true"></i>
@@ -325,7 +414,7 @@
                     <span class="text-[10px] font-bold uppercase tracking-widest bg-purple-50 text-purple-600 px-3 py-1.5 rounded-full">全球擴張利器</span>
                 </article>
 
-                <article class="bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-xl transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                <article class="bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-xl transition-all duration-300 card-top" data-aos="fade-up" data-aos-delay="200">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
                             <i data-lucide="flag" class="w-7 h-7 text-red-600" aria-hidden="true"></i>
@@ -342,7 +431,7 @@
                     <span class="text-[10px] font-bold uppercase tracking-widest bg-red-50 text-red-600 px-3 py-1.5 rounded-full">北美市場必備</span>
                 </article>
 
-                <article class="bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-xl transition-all duration-300" data-aos="fade-up">
+                <article class="bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-xl transition-all duration-300 card-top" data-aos="fade-up">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
                             <i data-lucide="building-2" class="w-7 h-7 text-yellow-700" aria-hidden="true"></i>
@@ -359,7 +448,7 @@
                     <span class="text-[10px] font-bold uppercase tracking-widest bg-yellow-50 text-yellow-700 px-3 py-1.5 rounded-full">亞洲核心市場</span>
                 </article>
 
-                <article class="bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-xl transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                <article class="bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-xl transition-all duration-300 card-top" data-aos="fade-up" data-aos-delay="100">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
                             <i data-lucide="trending-up" class="w-7 h-7 text-green-600" aria-hidden="true"></i>
@@ -377,7 +466,7 @@
                     <span class="text-[10px] font-bold uppercase tracking-widest bg-green-50 text-green-600 px-3 py-1.5 rounded-full">新興藍海佈局</span>
                 </article>
 
-                <article class="bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-xl transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                <article class="bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-xl transition-all duration-300 card-top" data-aos="fade-up" data-aos-delay="200">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
                             <i data-lucide="compass" class="w-7 h-7 text-orange-600" aria-hidden="true"></i>
@@ -401,6 +490,7 @@
     <section id="compare" class="py-24 bg-white">
         <div class="max-w-7xl mx-auto px-6">
             <div class="mb-12 text-center" data-aos="fade-up">
+                <p class="eyebrow text-xs font-black text-brand-blue uppercase mb-3">COMPARE ROUTES</p>
                 <h2 class="text-4xl md:text-5xl font-black mb-4">四大註冊途徑一表比較</h2>
                 <p class="text-slate-600 text-lg">30 秒看懂：您的品牌適合哪一條路？</p>
             </div>
@@ -477,6 +567,7 @@
     <section id="search-tools" class="py-24 bg-slate-50">
         <div class="max-w-7xl mx-auto px-6">
             <div class="mb-10 text-center" data-aos="fade-up">
+                <p class="eyebrow text-xs font-black text-brand-blue uppercase mb-3">FREE SEARCH TOOLS</p>
                 <h2 class="text-4xl md:text-5xl font-black mb-4">全球商標資料庫入口網</h2>
                 <p class="text-slate-600 text-lg">20+ 國官方檢索系統一站直達，申請前先自己查一輪</p>
             </div>
@@ -647,6 +738,7 @@
     <section id="countries" class="py-24 bg-white">
         <div class="max-w-7xl mx-auto px-6">
             <div class="mb-16 text-center" data-aos="fade-up">
+                <p class="eyebrow text-xs font-black text-brand-blue uppercase mb-3">COUNTRY GUIDES</p>
                 <h2 class="text-4xl md:text-5xl font-black mb-4">各國商標註冊詳細指南</h2>
                 <p class="text-slate-600 text-lg">深入了解各主要市場的註冊要求與地雷</p>
             </div>
@@ -820,6 +912,7 @@
     <section id="process" class="py-24 bg-slate-50">
         <div class="max-w-5xl mx-auto px-6">
             <div class="mb-16 text-center" data-aos="fade-up">
+                <p class="eyebrow text-xs font-black text-brand-blue uppercase mb-3">HOW IT WORKS</p>
                 <h2 class="text-4xl md:text-5xl font-black mb-4">國際商標註冊流程</h2>
                 <p class="text-slate-600 text-lg">五個步驟，把品牌護城河延伸到全世界</p>
             </div>
@@ -852,6 +945,7 @@
     <section id="pricing" class="py-24 bg-white">
         <div class="max-w-7xl mx-auto px-6">
             <div class="mb-16 text-center" data-aos="fade-up">
+                <p class="eyebrow text-xs font-black text-brand-blue uppercase mb-3">PRICING</p>
                 <h2 class="text-4xl md:text-5xl font-black mb-4">透明方案定價</h2>
                 <p class="text-slate-600 text-lg">報價 = 官方規費（實報實銷）＋ 代理服務費，無隱藏費用</p>
             </div>
@@ -903,6 +997,7 @@
     <section id="faq" class="py-24 bg-slate-50">
         <div class="max-w-3xl mx-auto px-6">
             <div class="mb-12 text-center" data-aos="fade-up">
+                <p class="eyebrow text-xs font-black text-brand-blue uppercase mb-3">FAQ</p>
                 <h2 class="text-4xl md:text-5xl font-black mb-4">常見問題</h2>
                 <p class="text-slate-600 text-lg">國際商標註冊，企業主最常問的六件事</p>
             </div>
@@ -997,6 +1092,29 @@
         window.addEventListener('DOMContentLoaded', function () {
             if (window.lucide) lucide.createIcons();
             if (window.AOS) AOS.init({ duration: 600, once: true, disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches });
+
+            // 數字滾動動畫
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var counters = document.querySelectorAll('.count');
+            if (reduce || !('IntersectionObserver' in window)) {
+                counters.forEach(function(c){ c.textContent = c.dataset.target; });
+            } else {
+                var io = new IntersectionObserver(function(entries){
+                    entries.forEach(function(e){
+                        if (!e.isIntersecting) return;
+                        var el = e.target, target = parseInt(el.dataset.target, 10), t0 = null;
+                        function step(ts){
+                            if (!t0) t0 = ts;
+                            var p = Math.min((ts - t0) / 900, 1);
+                            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+                            if (p < 1) requestAnimationFrame(step);
+                        }
+                        requestAnimationFrame(step);
+                        io.unobserve(el);
+                    });
+                }, { threshold: .6 });
+                counters.forEach(function(c){ io.observe(c); });
+            }
             var btn = document.getElementById('menu-btn');
             var menu = document.getElementById('mobile-menu');
             if (btn && menu) {
